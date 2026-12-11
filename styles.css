@@ -950,6 +950,76 @@ textarea.input { resize: vertical; min-height: 82px; }
   color: var(--text);
 }
 
+/* Prominent Live Scan Result Hero */
+.scan-result-hero {
+  margin-bottom: 18px;
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 34px rgba(16, 185, 129, 0.12);
+  animation: fadeIn 0.3s ease;
+}
+.scan-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.scan-badge-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--emerald);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.scan-badge-ok .ok-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+.scan-time { font-size: 0.75rem; color: var(--text-3); }
+
+.scan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.sum-tile {
+  padding: 10px 8px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.sum-tile span { display: block; font-size: 0.69rem; color: var(--text-2); margin-bottom: 2px; }
+.sum-tile strong { display: block; font-size: 0.9rem; font-weight: 700; word-break: break-word; }
+.sum-tile.primary { background: var(--indigo-soft); border-color: rgba(99, 102, 241, 0.35); }
+.sum-tile.primary strong { color: var(--text); }
+.sum-tile.teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.38); }
+.sum-tile.teal strong { color: var(--teal); }
+
+.scan-bar-wrap { margin-bottom: 16px; }
+.scan-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.scan-content-section {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
 /* Scanned Records */
 .scanned-records-card { margin-bottom: 20px; }
 .scanned-head {

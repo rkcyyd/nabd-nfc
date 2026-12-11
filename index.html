@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- Subtle Mesh Backdrop -->
@@ -246,12 +246,78 @@
         </div>
       </div>
 
+      <!-- Prominent Live Scan Result Card (appears immediately after scan) -->
+      <div class="surface scan-result-hero" id="read-result-card" hidden>
+        <div class="scan-result-top">
+          <div class="scan-badge-ok">
+            <span class="ok-dot"></span>
+            <span>تم فحص القطعة بنجاح</span>
+          </div>
+          <span class="scan-time" id="read-meta-summary"></span>
+        </div>
+
+        <!-- 3 Big Clear Summary Tiles -->
+        <div class="scan-summary-grid">
+          <div class="sum-tile primary">
+            <span>نوع الشريحة</span>
+            <strong id="res-chip-name">NTAG213</strong>
+          </div>
+          <div class="sum-tile teal">
+            <span>المساحة المتبقية</span>
+            <strong id="res-free-space">144 بايت</strong>
+          </div>
+          <div class="sum-tile">
+            <span>السجلات</span>
+            <strong id="res-rec-count">0</strong>
+          </div>
+        </div>
+
+        <!-- Quick Storage Progress Bar -->
+        <div class="scan-bar-wrap">
+          <div class="scan-bar-labels">
+            <span id="res-used-label">المستخدم: 0 بايت</span>
+            <span id="res-total-label">السعة الكلية: 144 بايت</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="res-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Scanned Tag Content (Right at the top!) -->
+        <div class="scan-content-section">
+          <div class="scanned-head">
+            <h3>محتوى القطعة</h3>
+            <div class="scanned-btns">
+              <button class="btn-soft btn-sm" id="btn-clone-tag">استنساخ</button>
+              <button class="btn-soft btn-sm" id="btn-copy-read">نسخ</button>
+            </div>
+          </div>
+          <div class="records-stack" id="read-records-list"></div>
+        </div>
+
+        <!-- Technical UID & Vendor Details -->
+        <div class="telemetry-bar" id="scan-telemetry">
+          <div class="tel-item">
+            <span>الرقم التسلسلي (UID)</span>
+            <strong dir="ltr" id="tel-uid">—</strong>
+          </div>
+          <div class="tel-item">
+            <span>الشركة المصنعة</span>
+            <strong id="tel-vendor">—</strong>
+          </div>
+          <div class="tel-item">
+            <span>المعيار</span>
+            <strong id="tel-std">ISO 14443-A</strong>
+          </div>
+        </div>
+      </div>
+
       <!-- Chip Selector Strip (Auto-highlighted on scan OR manual exploration) -->
       <div class="chip-selector-section">
         <div class="sub-header">
           <div>
-            <h3>موسوعة وتحديد نوع الشريحة</h3>
-            <p id="chip-match-hint">اختر نوع الشريحة أو افحص قطعتك بالزر أعلاه لعرض المساحة المتبقية والنبذة التفصيلية.</p>
+            <h3>تفاصيل وموسوعة الشريحة</h3>
+            <p id="chip-match-hint">اختر نوع الشريحة للمقارنة أو افحص قطعتك بالأعلى لمعرفة المساحة المتبقية ومميزاتها.</p>
           </div>
         </div>
         <div class="chip-pills" id="chip-selector-pills">
@@ -298,22 +364,6 @@
               <strong id="stat-free">144 بايت</strong>
             </div>
           </div>
-
-          <!-- Detected UID / Serial Info (populated after scan) -->
-          <div class="telemetry-bar" id="scan-telemetry" hidden>
-            <div class="tel-item">
-              <span>الرقم التسلسلي (UID)</span>
-              <strong dir="ltr" id="tel-uid">—</strong>
-            </div>
-            <div class="tel-item">
-              <span>الشركة المكتشفة</span>
-              <strong id="tel-vendor">—</strong>
-            </div>
-            <div class="tel-item">
-              <span>عدد السجلات</span>
-              <strong id="tel-records">0</strong>
-            </div>
-          </div>
         </div>
 
         <!-- Detailed Chip Knowledge Card -->
@@ -350,21 +400,6 @@
             <div class="use-tags" id="dossier-uses"></div>
           </div>
         </div>
-      </div>
-
-      <!-- Scanned Records Result Card -->
-      <div class="surface scanned-records-card" id="read-result-card" hidden>
-        <div class="scanned-head">
-          <div>
-            <h3>محتوى القطعة المقروءة</h3>
-            <p id="read-meta-summary"></p>
-          </div>
-          <div class="scanned-btns">
-            <button class="btn-soft btn-sm" id="btn-clone-tag">استنساخ لقطعة أخرى</button>
-            <button class="btn-soft btn-sm" id="btn-copy-read">نسخ المحتوى</button>
-          </div>
-        </div>
-        <div class="records-stack" id="read-records-list"></div>
       </div>
 
       <!-- Quick Comparison Matrix -->
@@ -510,8 +545,8 @@
   <!-- Toast Stack -->
   <div class="toast-stack" id="toast-container" aria-live="polite"></div>
 
-  <script src="./nfc-core.js?v=4"></script>
-  <script src="./ideas-data.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./nfc-core.js?v=5"></script>
+  <script src="./ideas-data.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

@@ -824,6 +824,18 @@
     $('#stat-used').textContent = `${used} بايت`;
     $('#stat-free').textContent = `${remaining} بايت (${Math.round(freeRatio * 100)}%)`;
 
+    // Sync top Scan Result summary if visible
+    if (state.lastScan) {
+      $('#res-chip-name').textContent = chip.name;
+      $('#res-free-space').textContent = `${remaining} بايت`;
+      $('#res-used-label').textContent = `المستخدم: ${used} بايت (${Math.round(usedRatio * 100)}%)`;
+      $('#res-total-label').textContent = `السعة الكلية: ${total} بايت`;
+      const bar = $('#res-bar-fill');
+      bar.style.width = `${Math.min(100, Math.round(usedRatio * 100))}%`;
+      bar.classList.toggle('warn', usedRatio > 0.8);
+      $('#tel-std').textContent = chip.standard.split('•')[0].trim();
+    }
+
     // Knowledge Details
     $('#dossier-summary').textContent = chip.summary;
     $('#dossier-highlights').innerHTML = chip.highlights.map((h) => `<li>${esc(h)}</li>`).join('');
@@ -983,20 +995,15 @@
     state.selectedChipId = analysis.matchedChipId;
 
     // Show telemetry bar & hint
-    $('#scan-telemetry').hidden = false;
     $('#tel-uid').textContent = analysis.serialNumber;
     $('#tel-vendor').textContent = analysis.vendor;
-    $('#tel-records').textContent = res.records.length;
+    $('#res-rec-count').textContent = res.records.length ? `${res.records.length} سجل` : 'فارغة';
     $('#chip-match-hint').textContent = analysis.confidenceNote;
 
-    renderChipSelector();
-    renderChipDossier();
-    renderComparisonTable();
-
-    // Render Scanned Records
+    // Render Scanned Records right at the top
     const card = $('#read-result-card');
     card.hidden = false;
-    $('#read-meta-summary').textContent = `آخر فحص في ${new Date().toLocaleTimeString('ar-SA')} • حجم البيانات ${analysis.usedBytes} بايت`;
+    $('#read-meta-summary').textContent = `${new Date().toLocaleTimeString('ar-SA')}`;
     $('#read-records-list').innerHTML = res.records.length
       ? res.records
           .map(
@@ -1012,6 +1019,14 @@
           )
           .join('')
       : '<p class="stack-hint">القطعة فارغة حالياً — المساحة الكاملة متاحة للبرمجة.</p>';
+
+    renderChipSelector();
+    renderChipDossier();
+    renderComparisonTable();
+
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
 
     addHistory('read', [
       {
