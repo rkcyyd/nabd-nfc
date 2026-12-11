@@ -3,74 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070B14" id="theme-color-meta" />
-  <meta name="description" content="نبض NFC — موقع عربي عصري لبرمجة وقراءة قطع الـ NFC مباشرة من جوالك الأندرويد مع مكتبة أفكار واقتراحات جاهزة." />
-  <title>نبض NFC — استوديو برمجة قطع الـ NFC</title>
+  <meta name="theme-color" content="#05070B" id="theme-color-meta" />
+  <meta name="description" content="نبض NFC — منصة عربية عصرية لبرمجة وفحص والتعرف على شرائح الـ NFC مباشرة من جوالك الأندرويد." />
+  <title>نبض NFC — استوديو البرمجة وفحص الشرائح</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Ambient Background Glow -->
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <!-- Subtle Mesh Backdrop -->
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- Top Header -->
-  <header class="app-header">
-    <div class="header-inner">
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="16" stroke="url(#brandGrad)" stroke-width="2" opacity="0.35"/>
-            <circle cx="18" cy="18" r="11" stroke="url(#brandGrad)" stroke-width="2.2" opacity="0.7"/>
-            <circle cx="18" cy="18" r="6" fill="url(#brandGrad)"/>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#markGrad)"/>
+            <path d="M11 12.2a5.5 5.5 0 0 1 0 7.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14.8 9.6a9.2 9.2 0 0 1 0 12.8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M18.6 7a12.8 12.8 0 0 1 0 18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
             <defs>
-              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36">
-                <stop stop-color="#06B6D4"/>
-                <stop offset="1" stop-color="#8B5CF6"/>
+              <linearGradient id="markGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#14B8A6"/>
+                <stop offset="1" stop-color="#6366F1"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
-        <div>
-          <h1 class="brand-title">نبض <span class="gradient-text">NFC</span></h1>
-          <p class="brand-sub">استوديو البرمجة الذكية</p>
+        <div class="brand-copy">
+          <span class="brand-name">نبض <b>NFC</b></span>
+          <span class="status-pill" id="header-status-pill">
+            <span class="dot" id="status-dot"></span>
+            <span id="status-short">جاري الفحص...</span>
+          </span>
         </div>
       </div>
 
-      <!-- Desktop Navigation -->
+      <!-- Desktop Segmented Nav -->
       <nav class="desktop-nav" aria-label="التنقل الرئيسي">
-        <button class="nav-pill active" data-tab="write">برمجة قطعة</button>
-        <button class="nav-pill" data-tab="read">قراءة وفحص</button>
-        <button class="nav-pill" data-tab="ideas">أفكار واقتراحات</button>
-        <button class="nav-pill" data-tab="history">السجل</button>
+        <button class="seg-btn active" data-tab="studio">الاستوديو</button>
+        <button class="seg-btn" data-tab="inspector">فحص الشريحة</button>
+        <button class="seg-btn" data-tab="ideas">الأفكار</button>
+        <button class="seg-btn" data-tab="history">السجل</button>
       </nav>
 
-      <div class="header-actions">
-        <button class="icon-btn" id="btn-install-pwa" title="تثبيت التطبيق على الجوال" hidden>
+      <div class="topbar-actions">
+        <button class="pill-toggle" id="btn-sim-pill" title="تفعيل أو إيقاف وضع المحاكاة">
+          <span class="sim-indicator"></span>
+          <span>محاكاة</span>
+        </button>
+        <button class="circle-btn" id="btn-install-pwa" title="تثبيت التطبيق" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
         </button>
-        <button class="icon-btn" id="btn-guide" title="دليل الاستخدام والشرائح" aria-label="دليل الاستخدام">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-        </button>
-        <button class="icon-btn" id="btn-theme" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">
+        <button class="circle-btn" id="btn-theme" title="تبديل المظهر" aria-label="تبديل المظهر">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
           </svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -80,366 +75,440 @@
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="app-main">
-    <!-- Status Banner -->
-    <section class="status-banner" id="nfc-status-banner" aria-live="polite">
-      <div class="status-info">
-        <span class="status-dot" id="status-dot"></span>
-        <div>
-          <strong id="status-title">جاري فحص دعم NFC...</strong>
-          <p id="status-desc"></p>
-        </div>
+  <main class="container">
+    <!-- Compact Environment Notice (only shown if needed) -->
+    <div class="env-notice" id="env-notice" hidden>
+      <div class="env-notice-text">
+        <strong id="env-notice-title"></strong>
+        <span id="env-notice-desc"></span>
       </div>
-      <label class="sim-toggle" title="تفعيل وضع المحاكاة لتجربة الموقع بدون شريحة حقيقية">
-        <input type="checkbox" id="toggle-simulation" />
-        <span class="sim-slider"></span>
-        <span class="sim-label">وضع المحاكاة</span>
-      </label>
-    </section>
+      <button class="env-notice-btn" id="btn-env-action" type="button">تفعيل المحاكاة</button>
+    </div>
 
-    <!-- ==================== TAB 1: WRITE ==================== -->
-    <section class="tab-panel active" id="panel-write">
-      <div class="section-head">
-        <div>
-          <h2>برمجة قطعة NFC</h2>
-          <p>اختر نوع البيانات، املأ الحقول، ثم قرّب الشريحة من ظهر جوالك.</p>
-        </div>
-        <button class="chip-btn" id="btn-open-ideas-shortcut">
-          <span>✨</span> استلهم فكرة جاهزة
-        </button>
-      </div>
+    <!-- ==================== TAB 1: STUDIO (PROGRAMMING) ==================== -->
+    <section class="view active" id="view-studio">
+      <div class="studio-grid">
+        <!-- Left / Top Column: Interactive Physical NFC Card Preview & Composer -->
+        <div class="studio-main">
+          <!-- Virtual Physical NFC Tag Card -->
+          <div class="nfc-card-stage">
+            <div class="virtual-nfc-card" id="virtual-nfc-card">
+              <div class="vcard-glow"></div>
+              <div class="vcard-top">
+                <div class="vcard-service-badge">
+                  <span class="vcard-icon" id="vcard-icon"></span>
+                  <span id="vcard-type-label">رابط موقع</span>
+                </div>
+                <div class="vcard-waves" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M7 9.5a5 5 0 0 1 0 5"/>
+                    <path d="M10.5 7a8.5 8.5 0 0 1 0 10"/>
+                    <path d="M14 4.5a12 12 0 0 1 0 15"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="vcard-center">
+                <div class="vcard-headline" id="vcard-headline">أدخل بيانات القطعة بالأسفل</div>
+                <div class="vcard-subline" id="vcard-subline">معاينة فورية لمحتوى شريحة الـ NFC قبل الكتابة</div>
+              </div>
+              <div class="vcard-footer">
+                <div class="vcard-storage-pill">
+                  <span id="vcard-bytes">0 بايت</span>
+                  <span class="sep">•</span>
+                  <span id="vcard-chip-fit">جاهز للكتابة</span>
+                </div>
+                <span class="vcard-std">NDEF • 13.56 MHz</span>
+              </div>
+            </div>
+          </div>
 
-      <!-- Programming Type Grid -->
-      <div class="type-grid" id="write-type-grid" role="tablist" aria-label="أنواع برمجة NFC">
-        <!-- Populated dynamically by app.js -->
-      </div>
-
-      <div class="write-layout">
-        <!-- Dynamic Form Card -->
-        <div class="glass-card form-card">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="card-icon" id="form-type-icon">🔗</span>
+          <!-- Service Category Tabs -->
+          <div class="service-browser surface">
+            <div class="browser-head">
               <div>
-                <h3 id="form-type-title">رابط موقع إلكتروني</h3>
-                <p id="form-type-desc">فتح أي موقع أو صفحة تلقائياً عند تقريب الجوال</p>
+                <h2>اختر خدمة البرمجة</h2>
+                <p>19 خدمة جاهزة مقسّمة حسب الاستخدام</p>
               </div>
+              <span class="badge-subtle" id="service-count-badge">19 خدمة</span>
             </div>
-            <button class="text-btn" id="btn-clear-form" type="button">مسح الحقول</button>
+
+            <div class="cat-strip" id="service-cat-strip" role="tablist">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="services-grid" id="services-grid">
+              <!-- Populated by app.js -->
+            </div>
           </div>
-
-          <form id="nfc-write-form" novalidate>
-            <div id="dynamic-form-fields" class="form-fields">
-              <!-- Fields injected dynamically -->
-            </div>
-
-            <!-- Live Capacity Bar -->
-            <div class="capacity-box">
-              <div class="capacity-top">
-                <span>الحجم التقديري للبيانات</span>
-                <strong id="payload-bytes">0 بايت</strong>
-              </div>
-              <div class="capacity-bar">
-                <div class="capacity-fill" id="capacity-fill" style="width: 0%"></div>
-              </div>
-              <div class="capacity-chips">
-                <span class="chip-tag" id="chip-213">NTAG213 (144B)</span>
-                <span class="chip-tag" id="chip-215">NTAG215 (504B)</span>
-                <span class="chip-tag" id="chip-216">NTAG216 (888B)</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="form-actions">
-              <button type="submit" class="btn-primary btn-lg" id="btn-write-now">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-                  <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-                  <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
-                  <path d="M16.37 2a20.16 20.16 0 0 1 0 20"/>
-                </svg>
-                <span>اكتب على قطعة الـ NFC الآن</span>
-              </button>
-              <button type="button" class="btn-secondary" id="btn-add-to-queue" title="أضف هذا السجل لكتابة عدة سجلات معاً على نفس القطعة">
-                + أضف لحزمة السجلات
-              </button>
-            </div>
-          </form>
         </div>
 
-        <!-- Side Column: Live Preview & Multi-Record Queue -->
-        <div class="side-column">
-          <!-- Preview Card -->
-          <div class="glass-card preview-card">
-            <div class="card-header compact">
-              <h3>معاينة سريعة</h3>
-              <span class="badge" id="preview-record-type">URL</span>
+        <!-- Right / Bottom Column: Focused Composer & Multi-Record Stack -->
+        <div class="studio-composer">
+          <div class="surface composer-card" id="composer-card">
+            <div class="composer-head">
+              <div class="composer-title">
+                <div class="composer-icon" id="composer-icon"></div>
+                <div>
+                  <h3 id="composer-name">رابط موقع إلكتروني</h3>
+                  <p id="composer-desc">فتح أي صفحة أو رابط تلقائياً عند لمس القطعة</p>
+                </div>
+              </div>
+              <button type="button" class="ghost-btn" id="btn-clear-form">مسح</button>
             </div>
-            <div class="preview-body" id="live-preview">
-              <p class="muted">أدخل البيانات لرؤية معاينة ما سيحدث عند لمس القطعة...</p>
-            </div>
+
+            <form id="nfc-write-form" novalidate>
+              <div id="dynamic-form-fields" class="form-stack"></div>
+
+              <!-- Smart Capacity Meter -->
+              <div class="meter-card">
+                <div class="meter-row">
+                  <span>استهلاك المساحة</span>
+                  <strong id="payload-bytes">0 بايت</strong>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="capacity-fill" style="width:0%"></div>
+                </div>
+                <div class="meter-chips">
+                  <span class="m-chip" id="chip-213">NTAG213 · 144B</span>
+                  <span class="m-chip" id="chip-215">NTAG215 · 504B</span>
+                  <span class="m-chip" id="chip-216">NTAG216 · 888B</span>
+                </div>
+              </div>
+
+              <div class="composer-actions">
+                <button type="submit" class="btn-primary btn-block" id="btn-write-now">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M6 8.5a7 7 0 0 1 0 7"/><path d="M10 6a11 11 0 0 1 0 12"/><path d="M14 3.5a15 15 0 0 1 0 17"/>
+                  </svg>
+                  <span>كتابة على قطعة الـ NFC الآن</span>
+                </button>
+                <button type="button" class="btn-soft btn-block" id="btn-add-to-queue">
+                  + إضافة إلى حزمة السجلات المتعددة
+                </button>
+              </div>
+            </form>
           </div>
 
-          <!-- Multi-Record Queue -->
-          <div class="glass-card queue-card">
-            <div class="card-header compact">
-              <h3>حزمة السجلات المتعددة <span class="count-pill" id="queue-count">0</span></h3>
-              <button class="text-btn danger" id="btn-clear-queue" type="button" hidden>تفريغ</button>
+          <!-- Multi-Record Stack -->
+          <div class="surface stack-card">
+            <div class="stack-head">
+              <div class="stack-title">
+                <h4>حزمة السجلات المتعددة</h4>
+                <span class="count-badge" id="queue-count">0</span>
+              </div>
+              <button type="button" class="ghost-btn danger" id="btn-clear-queue" hidden>تفريغ</button>
             </div>
-            <p class="queue-hint">يمكنك إضافة أكثر من سجل (مثلاً رابط + نص تعريفي) وكتابتها معاً في قطعة واحدة.</p>
-            <ul class="queue-list" id="queue-list"></ul>
-            <button type="button" class="btn-primary full-width" id="btn-write-queue" hidden>
-              كتابة جميع سجلات الحزمة على القطعة
+            <p class="stack-hint">اجمع أكثر من خدمة (مثل بطاقة تواصل + رابط موقع) واكتبها معاً في شريحة واحدة.</p>
+            <ul class="stack-list" id="queue-list"></ul>
+            <button type="button" class="btn-primary btn-block" id="btn-write-queue" hidden>
+              كتابة الحزمة بالكامل على القطعة
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: READ ==================== -->
-    <section class="tab-panel" id="panel-read">
-      <div class="section-head">
+    <!-- ==================== TAB 2: CHIP INSPECTOR & IDENTIFIER ==================== -->
+    <section class="view" id="view-inspector">
+      <div class="page-intro">
         <div>
-          <h2>قراءة وفحص القطعة</h2>
-          <p>اقرأ محتوى أي قطعة NFC، افحص الرقم التسلسلي، استنسخها أو امسحها.</p>
+          <h1>فحص والتعرف على نوع القطعة</h1>
+          <p>اقرأ قطعة الـ NFC لتحليل الرقم التسلسلي والشركة المصنعة، معرفة المساحة المتبقية، واكتشاف مميزات الشريحة ونقاط تفوقها.</p>
         </div>
       </div>
 
-      <div class="read-hero glass-card">
-        <div class="read-visual" id="read-visual">
-          <div class="pulse-ring"></div>
-          <div class="pulse-ring delay-1"></div>
-          <div class="read-core">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-              <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-              <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
-              <path d="M16.37 2a20.16 20.16 0 0 1 0 20"/>
-            </svg>
+      <!-- Scan & Tag Tools Bar -->
+      <div class="inspector-hero surface">
+        <div class="inspector-hero-content">
+          <div class="radar-orb" aria-hidden="true">
+            <span class="r-ring"></span>
+            <span class="r-ring d1"></span>
+            <div class="r-core">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M6 8.5a7 7 0 0 1 0 7"/><path d="M10 6a11 11 0 0 1 0 12"/><path d="M14 3.5a15 15 0 0 1 0 17"/>
+              </svg>
+            </div>
           </div>
-        </div>
-        <h3>جاهز لقراءة قطعة الـ NFC</h3>
-        <p class="muted">اضغط الزر ثم قرّب القطعة من الجزء العلوي أو الأوسط في ظهر الجوال.</p>
-        <div class="read-actions">
-          <button class="btn-primary btn-lg" id="btn-start-read">
-            ابدأ القراءة الآن
-          </button>
-          <button class="btn-secondary" id="btn-erase-tag">
-            تهيئة / مسح القطعة
-          </button>
-          <button class="btn-danger-outline" id="btn-lock-tag">
-            قفل للقراءة فقط 🔒
-          </button>
-        </div>
-      </div>
-
-      <!-- Read Results -->
-      <div class="glass-card read-result" id="read-result-card" hidden>
-        <div class="card-header">
           <div>
-            <h3>نتائج الفحص</h3>
-            <p class="muted" id="read-meta-summary"></p>
-          </div>
-          <div class="result-header-actions">
-            <button class="btn-secondary btn-sm" id="btn-clone-tag">استنساخ لقطعة أخرى</button>
-            <button class="btn-secondary btn-sm" id="btn-copy-read">نسخ</button>
+            <h2>افحص قطعتك الآن</h2>
+            <p>قرّب الشريحة من ظهر جوالك لتحليلها، قراءة محتواها، استنساخها، أو مسحها.</p>
           </div>
         </div>
-        <div class="tag-meta-grid" id="read-meta-grid"></div>
-        <div class="records-list" id="read-records-list"></div>
+        <div class="inspector-actions">
+          <button class="btn-primary" id="btn-start-read">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>فحص وقراءة القطعة</span>
+          </button>
+          <button class="btn-soft" id="btn-erase-tag">مسح وتهيئة</button>
+          <button class="btn-danger-soft" id="btn-lock-tag">قفل نهائي</button>
+        </div>
+      </div>
+
+      <!-- Chip Selector Strip (Auto-highlighted on scan OR manual exploration) -->
+      <div class="chip-selector-section">
+        <div class="sub-header">
+          <div>
+            <h3>موسوعة وتحديد نوع الشريحة</h3>
+            <p id="chip-match-hint">اختر نوع الشريحة أو افحص قطعتك بالزر أعلاه لعرض المساحة المتبقية والنبذة التفصيلية.</p>
+          </div>
+        </div>
+        <div class="chip-pills" id="chip-selector-pills">
+          <!-- Populated dynamically from NFC_CHIPS -->
+        </div>
+      </div>
+
+      <!-- Chip Dossier Dashboard -->
+      <div class="dossier-grid" id="chip-dossier">
+        <!-- Storage Donut + Live Tag Telemetry -->
+        <div class="surface storage-card">
+          <div class="storage-top">
+            <div>
+              <span class="eyebrow" id="dossier-manufacturer">NXP Semiconductors</span>
+              <h2 id="dossier-chip-name">NTAG213</h2>
+              <span class="badge-subtle" id="dossier-standard">ISO 14443-A • NFC Forum Type 2</span>
+            </div>
+            <span class="tier-pill" id="dossier-tier">الأكثر انتشاراً</span>
+          </div>
+
+          <!-- SVG Donut Gauge -->
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 140 140">
+              <circle class="donut-bg" cx="70" cy="70" r="56" />
+              <circle class="donut-fg" id="donut-progress" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
+            </svg>
+            <div class="donut-center">
+              <strong id="donut-remaining">144 B</strong>
+              <span>متبقي</span>
+            </div>
+          </div>
+
+          <div class="storage-stats">
+            <div class="stat-box">
+              <span>السعة الكلية</span>
+              <strong id="stat-total">144 بايت</strong>
+            </div>
+            <div class="stat-box">
+              <span>المستخدم حالياً</span>
+              <strong id="stat-used">0 بايت</strong>
+            </div>
+            <div class="stat-box accent">
+              <span>المساحة المتبقية</span>
+              <strong id="stat-free">144 بايت</strong>
+            </div>
+          </div>
+
+          <!-- Detected UID / Serial Info (populated after scan) -->
+          <div class="telemetry-bar" id="scan-telemetry" hidden>
+            <div class="tel-item">
+              <span>الرقم التسلسلي (UID)</span>
+              <strong dir="ltr" id="tel-uid">—</strong>
+            </div>
+            <div class="tel-item">
+              <span>الشركة المكتشفة</span>
+              <strong id="tel-vendor">—</strong>
+            </div>
+            <div class="tel-item">
+              <span>عدد السجلات</span>
+              <strong id="tel-records">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Chip Knowledge Card -->
+        <div class="surface knowledge-card">
+          <div class="knowledge-block">
+            <div class="k-title">
+              <span class="k-dot teal"></span>
+              <h4>نبذة عن الشريحة</h4>
+            </div>
+            <p id="dossier-summary"></p>
+          </div>
+
+          <div class="knowledge-block">
+            <div class="k-title">
+              <span class="k-dot indigo"></span>
+              <h4>وش يميزها؟</h4>
+            </div>
+            <ul class="k-list" id="dossier-highlights"></ul>
+          </div>
+
+          <div class="knowledge-block superior-box">
+            <div class="k-title">
+              <span class="k-dot amber"></span>
+              <h4>وش تتفوق فيه على باقي القطع؟</h4>
+            </div>
+            <p id="dossier-advantage"></p>
+          </div>
+
+          <div class="knowledge-block">
+            <div class="k-title">
+              <span class="k-dot emerald"></span>
+              <h4>الاستخدامات المثالية لها</h4>
+            </div>
+            <div class="use-tags" id="dossier-uses"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scanned Records Result Card -->
+      <div class="surface scanned-records-card" id="read-result-card" hidden>
+        <div class="scanned-head">
+          <div>
+            <h3>محتوى القطعة المقروءة</h3>
+            <p id="read-meta-summary"></p>
+          </div>
+          <div class="scanned-btns">
+            <button class="btn-soft btn-sm" id="btn-clone-tag">استنساخ لقطعة أخرى</button>
+            <button class="btn-soft btn-sm" id="btn-copy-read">نسخ المحتوى</button>
+          </div>
+        </div>
+        <div class="records-stack" id="read-records-list"></div>
+      </div>
+
+      <!-- Quick Comparison Matrix -->
+      <div class="surface compare-card">
+        <div class="sub-header">
+          <div>
+            <h3>مقارنة سريعة بين أشهر شرائح NFC</h3>
+            <p>اضغط على أي صف لعرض تفاصيل الشريحة بالكامل أعلاه</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="modern-table" id="chips-compare-table">
+            <thead>
+              <tr>
+                <th>الشريحة</th>
+                <th>السعة القابلة للكتابة</th>
+                <th>الأمان والتشفير</th>
+                <th>نقطة التفوق الرئيسية</th>
+                <th>توافق الجوالات</th>
+              </tr>
+            </thead>
+            <tbody id="chips-compare-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- ==================== TAB 3: IDEAS ==================== -->
-    <section class="tab-panel" id="panel-ideas">
-      <div class="section-head">
+    <section class="view" id="view-ideas">
+      <div class="page-intro">
         <div>
-          <h2>مكتبة الأفكار والاقتراحات</h2>
-          <p>أفكار ذكية وعملية لاستخدام قطع الـ NFC — اضغط "جرّب الفكرة" لتجهيزها فوراً للبرمجة.</p>
+          <h1>مكتبة الأفكار والقوالب الذكية</h1>
+          <p>أفكار عملية جاهزة للتنفيذ الفوري — اضغط على أي فكرة لتجهيزها تلقائياً في الاستوديو.</p>
         </div>
       </div>
 
-      <!-- Search & Filter -->
-      <div class="ideas-toolbar">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <div class="ideas-controls">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input type="search" id="ideas-search" placeholder="ابحث عن فكرة (مثل: واي فاي، مطعم، سيارة، طوارئ...)" />
+          <input type="search" id="ideas-search" placeholder="ابحث عن فكرة (واي فاي، تقييم جوجل، سيارة، تطبيق، طوارئ...)" />
         </div>
-        <div class="filter-pills" id="ideas-filter-pills">
-          <button class="filter-pill active" data-cat="all">الكل</button>
-          <button class="filter-pill" data-cat="home">🏠 المنزل والضيافة</button>
-          <button class="filter-pill" data-cat="business">💼 الأعمال والتسويق</button>
-          <button class="filter-pill" data-cat="personal">👤 الشخصي واليومي</button>
-          <button class="filter-pill" data-cat="tech">⚡ التقنية والأتمتة</button>
+        <div class="cat-strip" id="ideas-filter-pills">
+          <button class="cat-pill active" data-cat="all">الكل</button>
+          <button class="cat-pill" data-cat="home">المنزل والضيافة</button>
+          <button class="cat-pill" data-cat="business">الأعمال والتسويق</button>
+          <button class="cat-pill" data-cat="personal">الشخصي واليومي</button>
+          <button class="cat-pill" data-cat="tech">التقنية والأتمتة</button>
         </div>
       </div>
 
-      <div class="ideas-grid" id="ideas-grid">
-        <!-- Populated dynamically by app.js -->
-      </div>
+      <div class="ideas-grid" id="ideas-grid"></div>
     </section>
 
     <!-- ==================== TAB 4: HISTORY ==================== -->
-    <section class="tab-panel" id="panel-history">
-      <div class="section-head">
+    <section class="view" id="view-history">
+      <div class="page-intro row">
         <div>
-          <h2>السجل والمحفوظات</h2>
-          <p>جميع القطع التي قمت ببرمجتها أو قراءتها محفوظة محلياً على جهازك لإعادة استخدامها بسرعة.</p>
+          <h1>السجل والمحفوظات</h1>
+          <p>جميع عمليات البرمجة والقراءة محفوظة محلياً لإعادة كتابتها بضغطة زر.</p>
         </div>
-        <div class="history-header-btns">
-          <button class="btn-secondary btn-sm" id="btn-export-history">تصدير نسخة</button>
-          <button class="btn-danger-outline btn-sm" id="btn-clear-history">مسح السجل</button>
+        <div class="history-tools">
+          <button class="btn-soft btn-sm" id="btn-export-history">تصدير نسخة</button>
+          <button class="btn-danger-soft btn-sm" id="btn-clear-history">مسح السجل</button>
         </div>
       </div>
 
-      <div class="history-list" id="history-list">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="history-list" id="history-list"></div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="القائمة السفلية">
-    <button class="bottom-nav-item active" data-tab="write">
+  <!-- Floating Glass Bottom Navigation (Mobile) -->
+  <nav class="floating-nav" aria-label="التنقل السفلي">
+    <button class="fnav-btn active" data-tab="studio">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
       </svg>
-      <span>برمجة</span>
+      <span>الاستوديو</span>
     </button>
-    <button class="bottom-nav-item" data-tab="read">
+    <button class="fnav-btn" data-tab="inspector">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-        <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-        <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
-        <path d="M16.37 2a20.16 20.16 0 0 1 0 20"/>
+        <rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/>
+        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
       </svg>
-      <span>قراءة</span>
+      <span>الشريحة</span>
     </button>
-    <button class="bottom-nav-item" data-tab="ideas">
+    <button class="fnav-btn" data-tab="ideas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18h6"/><path d="M10 22h4"/>
-        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/>
       </svg>
-      <span>أفكار</span>
+      <span>الأفكار</span>
     </button>
-    <button class="bottom-nav-item" data-tab="history">
+    <button class="fnav-btn" data-tab="history">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
       </svg>
       <span>السجل</span>
     </button>
   </nav>
 
-  <!-- NFC Action Bottom Sheet / Modal -->
+  <!-- NFC Action Bottom Sheet -->
   <div class="modal-backdrop" id="nfc-sheet-backdrop" hidden>
     <div class="nfc-sheet" role="dialog" aria-modal="true" aria-labelledby="nfc-sheet-title">
-      <div class="sheet-handle"></div>
-      <div class="sheet-wave-wrap" id="sheet-wave-wrap">
-        <div class="sheet-ring"></div>
-        <div class="sheet-ring delay-1"></div>
-        <div class="sheet-ring delay-2"></div>
-        <div class="sheet-core" id="sheet-core-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-            <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-            <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
+      <div class="sheet-bar"></div>
+      <div class="sheet-radar">
+        <span class="s-ring"></span>
+        <span class="s-ring d1"></span>
+        <span class="s-ring d2"></span>
+        <div class="s-core" id="sheet-core-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 8.5a7 7 0 0 1 0 7"/><path d="M10 6a11 11 0 0 1 0 12"/><path d="M14 3.5a15 15 0 0 1 0 17"/>
           </svg>
         </div>
       </div>
       <h3 id="nfc-sheet-title">قرّب قطعة الـ NFC الآن</h3>
-      <p id="nfc-sheet-subtitle">ضع قطعة الـ NFC بلطف على ظهر جوالك وانتظر الاهتزاز...</p>
-      <div class="sheet-sim-action" id="sheet-sim-action" hidden>
-        <button class="btn-primary" id="btn-sim-tap">محاكاة لمس القطعة الآن 📡</button>
+      <p id="nfc-sheet-subtitle">ثبّت القطعة على ظهر جوالك وانتظر الاهتزاز...</p>
+      <div class="sheet-sim-wrap" id="sheet-sim-action" hidden>
+        <button class="btn-primary btn-block" id="btn-sim-tap">محاكاة لمس القطعة الآن</button>
       </div>
-      <button class="btn-secondary full-width" id="btn-cancel-nfc">إلغاء العملية</button>
+      <button class="btn-soft btn-block" id="btn-cancel-nfc">إلغاء</button>
     </div>
   </div>
 
-  <!-- Guide Modal -->
-  <div class="modal-backdrop" id="guide-modal-backdrop" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
-      <div class="modal-head">
-        <h3 id="guide-modal-title">دليل الاستخدام وشرائح NFC</h3>
-        <button class="icon-btn" id="btn-close-guide" aria-label="إغلاق">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="guide-block">
-          <h4>📱 كيف أستخدم الموقع من جوالي الأندرويد؟</h4>
-          <ol class="guide-list">
-            <li>تأكد من تفعيل خيار <strong>NFC</strong> من إعدادات الجوال (الإعدادات ← الأجهزة المتصلة ← NFC).</li>
-            <li>افتح الموقع عبر متصفح <strong>Google Chrome</strong> وبرابط يبدأ بـ <code>https://</code>.</li>
-            <li>لتجربة تشبه التطبيق، اضغط قائمة Chrome (⋮) ثم <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</li>
-            <li>عادةً يكون حساس الـ NFC في <strong>المنتصف أو الجزء العلوي</strong> من ظهر الجوال (قرب الكاميرا).</li>
-          </ol>
-        </div>
-
-        <div class="guide-block">
-          <h4>🏷️ مقارنة أشهر شرائح الـ NFC</h4>
-          <div class="table-wrap">
-            <table class="chip-table">
-              <thead>
-                <tr>
-                  <th>الشريحة</th>
-                  <th>السعة القابلة للكتابة</th>
-                  <th>الاستخدام الأنسب</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>NTAG213</strong></td>
-                  <td>144 بايت</td>
-                  <td>روابط قصيرة، واتساب، شبكات Wi-Fi، حسابات التواصل</td>
-                </tr>
-                <tr>
-                  <td><strong>NTAG215</strong></td>
-                  <td>504 بايت</td>
-                  <td>بطاقات التواصل (vCard)، روابط طويلة، تعدد السجلات</td>
-                </tr>
-                <tr>
-                  <td><strong>NTAG216</strong></td>
-                  <td>888 بايت</td>
-                  <td>بطاقات عمل مفصلة بالكامل، نصوص طويلة، عدة سجلات</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="guide-block">
-          <h4>💡 نصائح مهمة قبل البرمجة</h4>
-          <ul class="guide-list">
-            <li>تجنب لصق قطع NFC العادية مباشرة على الأسطح المعدنية إلا إذا كانت من نوع <strong>Anti-Metal</strong>.</li>
-            <li>ميزة <strong>القفل للقراءة فقط</strong> دائمة ولا يمكن التراجع عنها بعد تنفيذها.</li>
-            <li>يمكنك إعادة برمجة القطعة آلاف المرات طالما لم تقم بقفلها.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lock Confirmation Modal -->
+  <!-- Permanent Lock Confirmation Modal -->
   <div class="modal-backdrop" id="lock-modal-backdrop" hidden>
-    <div class="modal-dialog compact" role="dialog" aria-modal="true" aria-labelledby="lock-modal-title">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="lock-modal-title">
       <div class="modal-head">
-        <h3 id="lock-modal-title">⚠️ تحذير: قفل دائم للقطعة</h3>
-        <button class="icon-btn" id="btn-close-lock" aria-label="إغلاق">✕</button>
+        <h3 id="lock-modal-title">تحذير: قفل دائم للقطعة</h3>
+        <button class="circle-btn sm" id="btn-close-lock" aria-label="إغلاق">✕</button>
       </div>
-      <div class="modal-body">
-        <p>قفل قطعة الـ NFC للقراءة فقط (Make Read-Only) هو <strong>إجراء نهائي لا يمكن التراجع عنه</strong>. لن تتمكن من تعديل أو مسح البيانات الموجودة عليها مستقبلاً.</p>
-        <p class="muted">مناسب للبطاقات الموزعة في الأماكن العامة لحمايتها من العبث.</p>
-        <div class="modal-actions">
-          <button class="btn-danger" id="btn-confirm-lock">نعم، متأكد — اقفل القطعة</button>
-          <button class="btn-secondary" id="btn-cancel-lock">تراجع</button>
-        </div>
+      <p class="modal-copy">
+        قفل القطعة للقراءة فقط هو <strong>إجراء نهائي لا يمكن التراجع عنه</strong>. بعد القفل لن تستطيع مسح أو تعديل البيانات الموجودة على الشريحة أبداً.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="btn-confirm-lock">نعم، اقفل القطعة نهائياً</button>
+        <button class="btn-soft" id="btn-cancel-lock">تراجع</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-container" aria-live="polite"></div>
 
   <script src="./nfc-core.js"></script>
   <script src="./ideas-data.js"></script>

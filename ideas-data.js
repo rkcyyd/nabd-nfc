@@ -1,228 +1,225 @@
 /**
- * نبض NFC — مكتبة الأفكار والاقتراحات العملية
+ * نبض NFC — مكتبة الأفكار والقوالب العملية (20 فكرة)
  */
 window.NFC_IDEAS = [
   {
     id: 'guest-wifi',
     category: 'home',
-    emoji: '📶',
+    icon: 'wifi',
     title: 'واي فاي الضيوف بلمسة واحدة',
-    desc: 'ضع قطعة NFC أنيقة في المجلس أو الصالة؛ بمجرد ما يقرّب الضيف جواله يتصل بشبكة الواي فاي تلقائياً بدون كتابة كلمة السر.',
+    desc: 'ثبت قطعة NFC في المجلس؛ يتصل الضيف بشبكة الواي فاي تلقائياً بدون كتابة كلمة المرور.',
     chip: 'NTAG213',
-    tip: 'تعمل بشكل فوري على أجهزة أندرويد بنظام WSC.',
+    tip: 'تعمل فوراً على أجهزة أندرويد بنظام WSC.',
     presetType: 'wifi',
-    presetValues: {
-      ssid: 'Majlis_Guest_5G',
-      password: '',
-      auth: 'WPA2'
-    }
+    presetValues: { ssid: 'Majlis_Guest_5G', password: '', auth: 'WPA2' }
   },
   {
-    id: 'digital-business-card',
+    id: 'digital-vcard',
     category: 'business',
-    emoji: '🪪',
-    title: 'بطاقة عمل رقمية ذكية (vCard)',
-    desc: 'برمج بطاقة NFC تحمل اسمك ورقمك وإيميلك وموقعك؛ عند لمسها بجوال العميل تنفتح نافذة "حفظ جهة اتصال" مباشرة.',
+    icon: 'vcard',
+    title: 'بطاقة عمل رقمية ذكية',
+    desc: 'بطاقة أنيقة تحفظ اسمك، رقمك، وظيفتك، وإيميلك مباشرة في جهات اتصال العميل بلمسة.',
     chip: 'NTAG215',
-    tip: 'يفضل شريحة NTAG215 أو NTAG216 لأن بطاقات vCard تحتاج سعة أكبر.',
+    tip: 'شريحة NTAG215 مثالية لبطاقات vCard الكاملة.',
     presetType: 'vcard',
-    presetValues: {
-      fullName: 'اسمك الكريم',
-      title: 'مؤسس ومصمم',
-      org: 'اسم الشركة أو المشروع',
-      phone: '+966500000000',
-      email: 'hello@example.com',
-      website: 'https://example.com'
-    }
+    presetValues: { fullName: 'اسمك الكريم', title: 'المدير التنفيذي', org: 'شركتك', phone: '+966500000000', email: 'hello@example.com' }
   },
   {
     id: 'google-review',
     category: 'business',
-    emoji: '⭐',
-    title: 'ستاند تقييم جوجل للمتجر أو الكافيه',
-    desc: 'ضاعف تقييمات عملائك على خرائط جوجل بوضع قطعة NFC عند الكاشير تفتح صفحة التقييم مباشرة بلمسة.',
+    icon: 'star',
+    title: 'ستاند تقييم جوجل للمتجر والكافيه',
+    desc: 'ارفع تقييمات نشاطك التجاري بوضع قطعة NFC عند الكاشير تفتح نافذة التقييم مباشرة.',
     chip: 'NTAG213',
-    tip: 'أحضر رابط التقييم المباشر من ملف نشاطك التجاري في Google.',
-    presetType: 'url',
-    presetValues: {
-      url: 'https://g.page/r/YOUR-BUSINESS-ID/review'
-    }
+    tip: 'احصل على رابط التقييم المباشر من Google Business Profile.',
+    presetType: 'review',
+    presetValues: { reviewUrl: 'https://g.page/r/YOUR-BUSINESS-ID/review' }
+  },
+  {
+    id: 'launch-app-car',
+    category: 'tech',
+    icon: 'app',
+    title: 'تشغيل خرائط جوجل أو Spotify في السيارة',
+    desc: 'ثبت قطعة على حامل الجوال في السيارة؛ بمجرد وضع جوالك يُفتح تطبيق الخرائط أو الصوتيات تلقائياً.',
+    chip: 'NTAG213',
+    tip: 'استخدم قطعة Anti-Metal إذا كان الحامل مغناطيسياً.',
+    presetType: 'app',
+    presetValues: { packageName: 'com.google.android.apps.maps' }
+  },
+  {
+    id: 'medical-ice',
+    category: 'personal',
+    icon: 'heart',
+    title: 'بطاقة الطوارئ الطبية (ICE)',
+    desc: 'قطعة في المحفظة أو خوذة الدراجة تحفظ فصيلة الدم، الحساسية، ورقم التواصل في الطوارئ.',
+    chip: 'NTAG215',
+    tip: 'تُقرأ حتى بدون إنترنت في الحالات الطارئة.',
+    presetType: 'ice',
+    presetValues: { name: 'الاسم الكامل', blood: 'O+', allergies: 'لا يوجد', contact: '0500000000' }
   },
   {
     id: 'restaurant-menu',
     category: 'business',
-    emoji: '🍽️',
+    icon: 'menu',
     title: 'منيو إلكتروني على طاولات المطعم',
-    desc: 'بدلاً من المنيو الورقي، ثبت قطعة NFC على كل طاولة تفتح قائمة الطعام الرقمية فوراً وتقدر تحدث الرابط بأي وقت.',
+    desc: 'قطعة NFC مقاومة للماء على كل طاولة تفتح المنيو الرقمي فوراً وتسمح بتحديث الأسعار بأي وقت.',
     chip: 'NTAG213',
-    tip: 'استخدم ملصقات NFC مقاومة للماء (Epoxy أو PVC).',
-    presetType: 'url',
-    presetValues: {
-      url: 'https://example.com/menu'
-    }
+    tip: 'اختر ملصقات Epoxy أو PVC المقاومة للسوائل.',
+    presetType: 'menu',
+    presetValues: { url: 'https://example.com/menu' }
   },
   {
     id: 'whatsapp-support',
     category: 'business',
-    emoji: '💬',
-    title: 'واتساب خدمة العملاء برسالة جاهزة',
-    desc: 'اجعل العميل يتواصل معك على الواتساب برسالة مجهزة مسبقاً مثل "أرغب بالاستفسار عن الطلب" بلمسة واحدة.',
+    icon: 'whatsapp',
+    title: 'واتساب خدمة العملاء برسالة مجهزة',
+    desc: 'يفتح محادثة واتساب مباشرة مع رسالة جاهزة لتسهيل الطلبات والاستفسارات.',
     chip: 'NTAG213',
-    tip: 'أدخل الرقم مع رمز الدولة بدون أصفار أو علامة +.',
+    tip: 'أدخل الرقم مع رمز الدولة بدون علامة +.',
     presetType: 'whatsapp',
-    presetValues: {
-      phone: '966500000000',
-      message: 'السلام عليكم، أرغب بالاستفسار عن خدماتكم'
-    }
+    presetValues: { phone: '966500000000', message: 'السلام عليكم، أرغب بالاستفسار عن الطلب' }
   },
   {
-    id: 'social-follow',
+    id: 'payment-tip',
     category: 'business',
-    emoji: '📱',
-    title: 'زيادة متابعين إنستغرام / سناب شات',
-    desc: 'ضع قطعة NFC على مكتبك أو في المعارض أو خلف جوالك لفتح حسابك في إنستغرام أو سناب أو تيك توك فوراً.',
+    icon: 'pay',
+    title: 'رابط دفع سريع أو تحويل فوري',
+    desc: 'سهّل عملية الدفع أو التحويل بلمسة واحدة تفتح رابط الدفع أو الفاتورة مباشرة.',
     chip: 'NTAG213',
-    tip: 'يمكنك استخدام رابط شجرة الروابط (Linktree) لجمع كل حساباتك.',
-    presetType: 'social',
-    presetValues: {
-      platform: 'instagram',
-      username: 'your_username'
-    }
+    tip: 'مناسب للمتاجر المنزلية، المعارض، والمستقلين.',
+    presetType: 'payment',
+    presetValues: { url: 'https://paypal.me/username' }
   },
   {
-    id: 'emergency-ice',
-    category: 'personal',
-    emoji: '🚑',
-    title: 'بطاقة طوارئ طبية (ICE)',
-    desc: 'قطعة صغيرة في المحفظة أو ميدالية المفاتيح أو خوذة الدراجة تحتوي على فصيلة الدم، الحساسية، ورقم شخص للطوارئ.',
-    chip: 'NTAG215',
-    tip: 'يمكنك كتابة سجلين معاً: رقم اتصال سريع + نص بالمعلومات الطبية.',
-    presetType: 'text',
-    presetValues: {
-      text: 'بطاقة طوارئ (ICE)\nالاسم: ...\nفصيلة الدم: O+\nالحساسية: لا يوجد\nللتواصل عند الطوارئ: 05XXXXXXXX'
-    }
+    id: 'social-hub',
+    category: 'business',
+    icon: 'social',
+    title: 'حساب إنستغرام أو سناب شات فوري',
+    desc: 'ضاعف متابعينك بلمسة واحدة تفتح حسابك مباشرة في المعارض أو خلف جوالك.',
+    chip: 'NTAG213',
+    tip: 'يعمل مع إنستغرام، سناب، تيك توك، X، وتيليجرام.',
+    presetType: 'social',
+    presetValues: { platform: 'instagram', username: 'your_username' }
+  },
+  {
+    id: 'meeting-room',
+    category: 'business',
+    icon: 'video',
+    title: 'انضمام فوري لاجتماع Zoom / Meet',
+    desc: 'ضع قطعة على طاولة قاعة الاجتماعات لينضم الحضور فوراً للرابط المشترك أو العرض التقديمي.',
+    chip: 'NTAG213',
+    tip: 'تختصر وقت إرسال الروابط للموظفين والضيوف.',
+    presetType: 'meeting',
+    presetValues: { url: 'https://meet.google.com/' }
+  },
+  {
+    id: 'drive-brochure',
+    category: 'business',
+    icon: 'file',
+    title: 'بروشور رقمي أو سيرة ذاتية PDF',
+    desc: 'شارك ملف كتالوج المنتجات أو سيرتك الذاتية المرفوعة على Google Drive بلمسة واحدة.',
+    chip: 'NTAG213',
+    tip: 'تأكد من ضبط صلاحية الملف إلى "أي شخص لديه الرابط".',
+    presetType: 'file',
+    presetValues: { url: 'https://drive.google.com/file/d/YOUR_FILE_ID/view' }
   },
   {
     id: 'lost-keys',
     category: 'personal',
-    emoji: '🔑',
-    title: 'استرجاع المفاتيح أو الشنطة المفقودة',
-    desc: 'علّق ميدالية NFC مع مفاتيحك أو شنطة اللابتوب؛ إذا ضاعت ولمسها أي شخص يفتح له واتساب مباشر للتواصل معك.',
+    icon: 'whatsapp',
+    title: 'ميدالية استرجاع المفاتيح المفقودة',
+    desc: 'علّق ميدالية NFC مع مفاتيحك؛ إذا ضاعت ولمسها أي شخص يفتح له واتساب مباشر لإعادتها لك.',
     chip: 'NTAG213',
-    tip: 'لا تضع عنوان منزلك حفاظاً على الخصوصية، اكتفِ برسالة واتساب.',
+    tip: 'لا تضع عنوان منزلك حفاظاً على خصوصيتك.',
     presetType: 'whatsapp',
-    presetValues: {
-      phone: '966500000000',
-      message: 'مرحباً، وجدت أغراضك المفقودة وأرغب بإعادتها لك'
-    }
+    presetValues: { phone: '966500000000', message: 'مرحباً، وجدت مفاتيحك المفقودة وأرغب بإعادتها لك' }
   },
   {
     id: 'home-location',
     category: 'home',
-    emoji: '📍',
-    title: 'مشاركة موقع البيت أو الاستراحة',
-    desc: 'قطعة NFC لحفظ إحداثيات موقع المنزل أو الاستراحة أو المخيم لفتحها فوراً على خرائط جوجل ومشاركتها بسهولة.',
+    icon: 'location',
+    title: 'مشاركة موقع المنزل أو الاستراحة',
+    desc: 'احفظ إحداثيات الموقع لفتح خرائط جوجل مباشرة ومشاركتها مع الضيوف أو المناديب.',
     chip: 'NTAG213',
-    tip: 'اضغط زر "تحديد موقعي الحالي" في نموذج الموقع الجغرافي.',
+    tip: 'اضغط زر "تحديد موقعي" لتعبئة الإحداثيات تلقائياً.',
     presetType: 'location',
-    presetValues: {
-      lat: '24.7136',
-      lng: '46.6753'
-    }
+    presetValues: { lat: '24.7136', lng: '46.6753' }
   },
   {
-    id: 'morning-adhkar',
-    category: 'home',
-    emoji: '🕌',
-    title: 'أذكار الصباح والقرآن بجانب السرير',
-    desc: 'ثبت ملصق NFC على الكومودينة أو عند باب الخروج؛ بلمسة واحدة يفتح صفحة أذكار الصباح والمساء أو تلاوتك المفضلة.',
-    chip: 'NTAG213',
-    tip: 'ممتاز لبناء عادة يومية بدون تشتيت.',
-    presetType: 'url',
-    presetValues: {
-      url: 'https://quran.com'
-    }
-  },
-  {
-    id: 'car-parking-sms',
+    id: 'car-sms',
     category: 'personal',
-    emoji: '🚗',
-    title: 'ملصق على زجاج السيارة للتواصل',
-    desc: 'بدل كتابة رقمك بورقة على طبلون السيارة، ضع ملصق NFC صغير؛ لو أوقفت سيارتك بمكان ضيق يلمسه الشخص ويرسل لك رسالة.',
+    icon: 'sms',
+    title: 'ملصق زجاج السيارة للتواصل عند الوقوف',
+    desc: 'بدل ترك رقمك مكشوفاً على ورقة، ملصق NFC صغير يجهز رسالة SMS فورية لتحريك السيارة.',
     chip: 'NTAG213',
-    tip: 'استخدم رسالة SMS جاهزة مثل "يرجى تحريك سيارتك".',
+    tip: 'أنيق وعملي ويحافظ على مظهر السيارة.',
     presetType: 'sms',
-    presetValues: {
-      phone: '0500000000',
-      body: 'السلام عليكم، فضلاً أحتاج تحريك سيارتك'
-    }
+    presetValues: { phone: '0500000000', body: 'السلام عليكم، فضلاً أحتاج تحريك سيارتك' }
   },
   {
-    id: 'youtube-playlist',
-    category: 'tech',
-    emoji: '🎵',
-    title: 'تشغيل بودكاست أو قائمة صوتية في السيارة',
-    desc: 'ثبت قطعة NFC على حامل الجوال في السيارة؛ بمجرد وضع الجوال تفتح قناتك أو قائمة البودكاست المفضلة تلقائياً.',
-    chip: 'NTAG213',
-    tip: 'استخدم قطعة Anti-Metal إذا كان حامل الجوال مغناطيسياً أو معدنياً.',
-    presetType: 'url',
-    presetValues: {
-      url: 'https://music.youtube.com'
-    }
-  },
-  {
-    id: 'smart-checklist',
+    id: 'quran-bedside',
     category: 'home',
-    emoji: '✅',
-    title: 'مذكرة صيانة أو تعليمات الأجهزة',
-    desc: 'الصق قطعة NFC خلف الراوتر أو الفلتر أو الغسالة واحفظ فيها تاريخ آخر صيانة أو رابط كتيب الاستخدام أو رقم الفني.',
+    icon: 'url',
+    title: 'أذكار الصباح والقرآن بجانب السرير',
+    desc: 'ملصق بجانب السرير أو باب المنزل يفتح صفحة أذكارك اليومية أو تلاوتك المفضلة فوراً.',
     chip: 'NTAG213',
-    tip: 'تقدر تعدّل التاريخ والملاحظة كل ما سويت صيانة جديدة.',
-    presetType: 'text',
-    presetValues: {
-      text: 'سجل صيانة فلتر المياه\nآخر تغيير للشمعات: 2026/12/01\nموعد التغيير القادم: بعد 6 أشهر'
-    }
+    tip: 'يساعدك على الالتزام بالعادة اليومية بدون تشتيت.',
+    presetType: 'url',
+    presetValues: { url: 'https://quran.com' }
   },
   {
-    id: 'quick-call-elderly',
-    category: 'personal',
-    emoji: '📞',
-    title: 'اتصال سريع لكبار السن والأطفال',
-    desc: 'برمج قطع NFC ملونة بأسماء وصور أفراد العائلة؛ بلمسة واحدة يتصل الجوال مباشرة بالرقم المطلوب بدون البحث في الأسماء.',
+    id: 'music-desk',
+    category: 'tech',
+    icon: 'music',
+    title: 'تشغيل قائمة صوتيات التركيز على المكتب',
+    desc: 'المس قطعتك على المكتب لتشغيل قائمة صوتية للعمل أو الدراسة على يوتيوب أو سبوتيفاي.',
     chip: 'NTAG213',
-    tip: 'فكرة رائعة وبسيطة جداً للاستخدام اليومي في المنزل.',
+    tip: 'يمكنك أيضاً برمجة سجل AAR لفتح التطبيق مباشرة.',
+    presetType: 'media',
+    presetValues: { url: 'https://open.spotify.com/' }
+  },
+  {
+    id: 'appliance-log',
+    category: 'home',
+    icon: 'text',
+    title: 'سجل صيانة الفلتر والمكيفات',
+    desc: 'الصق قطعة خلف الجهاز لتسجيل تاريخ آخر صيانة ورقم الفني وتحديثها كل مرة.',
+    chip: 'NTAG213',
+    tip: 'تعمل بدون إنترنت وتبقى محفوظة داخل الشريحة.',
+    presetType: 'text',
+    presetValues: { text: 'سجل صيانة فلتر المياه\nآخر صيانة: 2026/12/01\nموعد التغيير القادم: بعد 6 أشهر' }
+  },
+  {
+    id: 'quick-call',
+    category: 'personal',
+    icon: 'phone',
+    title: 'اتصال سريع لكبار السن والأطفال',
+    desc: 'برمج بطاقات ملونة بأسماء العائلة للاتصال المباشر بلمسة واحدة بدون البحث في الأسماء.',
+    chip: 'NTAG213',
+    tip: 'فكرة بسيطة وعملية جداً في البيت.',
     presetType: 'phone',
-    presetValues: {
-      phone: '0500000000'
-    }
+    presetValues: { phone: '0500000000' }
   },
   {
     id: 'email-feedback',
     category: 'business',
-    emoji: '✉️',
-    title: 'صندوق اقتراحات وشكاوى بالبريد',
-    desc: 'ملصق في المكتب أو القاعة يفتح بريد إلكتروني مجهز بالعنوان والموضوع لإرسال الملاحظات والمقترحات فوراً.',
+    icon: 'email',
+    title: 'صندوق مقترحات وشكاوى بالبريد',
+    desc: 'يفتح تطبيق البريد مع المستلم وعنوان الرسالة جاهزاً لاستقبال ملاحظات العملاء أو الموظفين.',
     chip: 'NTAG213',
-    tip: 'اكتب موضوع البريد مسبقاً لتسهيل فرز الرسائل الواردة.',
+    tip: 'تحديد عنوان موحّد للموضوع يسهّل فرز الرسائل.',
     presetType: 'email',
-    presetValues: {
-      to: 'feedback@example.com',
-      subject: 'ملاحظة / اقتراح جديد',
-      body: 'السلام عليكم، أود مشاركة الاقتراح التالي:'
-    }
+    presetValues: { to: 'feedback@example.com', subject: 'مقترح جديد', body: 'السلام عليكم،' }
   },
   {
-    id: 'portfolio-cv',
+    id: 'dev-json',
     category: 'tech',
-    emoji: '🚀',
-    title: 'مشاركة السيرة الذاتية أو معرض الأعمال',
-    desc: 'في المقابلات والمعارض التقنية، دع مسؤول التوظيف يلمس بطاقتك لفتح سيرتك الذاتية أو حسابك على LinkedIn / GitHub مباشرة.',
-    chip: 'NTAG213',
-    tip: 'أبهر مسؤولي التوظيف بطريقة احترافية وعصرية.',
-    presetType: 'social',
-    presetValues: {
-      platform: 'linkedin',
-      username: 'in/your-name'
-    }
+    icon: 'code',
+    title: 'بيانات JSON مخصصة للمطورين والأتمتة',
+    desc: 'تخزين كائن JSON أو نوع MIME مخصص لربطه مع تطبيقاتك الخاصة أو مشاريع إنترنت الأشياء.',
+    chip: 'NTAG216',
+    tip: 'استخدم شريحة NTAG215 أو NTAG216 للبيانات الكبيرة.',
+    presetType: 'custom',
+    presetValues: { mediaType: 'application/json', content: '{"device":"desk-lamp","action":"toggle"}' }
   }
 ];
